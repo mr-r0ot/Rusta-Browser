@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a reproducible problem in Rusta Browser
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Do **not** include passwords, cookies, private browsing data, VPN configs, tokens, or personal files. Security issues belong in the private advisory flow (see the contact links).
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Rusta version
+      description: The version shown in the app or release tag.
+      placeholder: "0.2.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS / device
+      description: Windows version, or Android version + phone model + WebView version.
+      placeholder: "Windows 11 24H2 / Pixel 8, Android 16, WebView 159"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal, numbered steps. Mention the URL only if it is public and safe to share.
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Optional. Redact personal data and secrets.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report contains no secrets, private browsing data, passwords, VPN configs, or personal files.
+          required: true

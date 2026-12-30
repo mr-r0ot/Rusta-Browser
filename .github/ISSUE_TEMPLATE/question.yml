@@ -1,0 +1,39 @@
+name: Ask a question about Rusta
+description: Usage or development question that is not a bug or a vulnerability
+title: "[Question]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include passwords, cookies, private browsing data, tokens, VPN configs, or personal files. Security issues use the private advisory link in the issue chooser.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Android
+        - Build / release
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Rusta version
+      placeholder: "0.2.1"
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and what have you tried?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the READMEs, existing issues, and docs.
+          required: true
+        - label: This is not a security report and contains no secrets.
+          required: true

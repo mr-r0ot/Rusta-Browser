@@ -1,0 +1,61 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16110E"/>
+      <stop offset="1" stop-color="#0F0C0A"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 520) rotate(-120) scale(560 380)">
+      <stop stop-color="#E07A56" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#E07A56" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fastBar" x1="260" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5A47E"/>
+      <stop offset="1" stop-color="#C15B37"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg3)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#glow3)"/>
+  <rect x="1" y="1" width="1198" height="628" rx="27" stroke="#3A3028" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <text x="72" y="64" fill="#E07A56" font-size="15" font-weight="700" letter-spacing="3">RUSTA BROWSER · BENCHMARK 03</text>
+  <text x="72" y="116" fill="#F6F0E9" font-size="42" font-weight="700" letter-spacing="-0.8">Opens before you blink</text>
+  <text x="72" y="148" fill="#A99E92" font-size="17">Time until the browser window is on screen and usable. Lower is better.</text>
+
+  <g>
+    <rect x="846" y="468" width="282" height="92" rx="20" fill="#211A16" stroke="#4A3A30"/>
+    <text x="870" y="510" fill="#F29972" font-size="30" font-weight="800">0.19 s</text>
+    <text x="870" y="536" fill="#D8CEC4" font-size="13.5" font-weight="600">100 restored tabs · measured</text>
+  </g>
+
+  <!-- Rusta -->
+  <text x="72" y="242" fill="#F6F0E9" font-size="19" font-weight="700">Rusta</text>
+  <text x="72" y="263" fill="#E07A56" font-size="12.5" font-weight="600">native Win32 + Direct2D</text>
+  <rect x="260" y="222" width="650" height="38" rx="12" fill="#231D19"/>
+  <rect x="260" y="222" width="91" height="38" rx="12" fill="url(#fastBar)"/>
+  <text x="367" y="248" fill="#F6F0E9" font-size="22" font-weight="800">0.19 s</text>
+
+  <!-- Edge -->
+  <text x="72" y="329" fill="#E9E2DA" font-size="18" font-weight="600">Microsoft Edge</text>
+  <text x="72" y="349" fill="#8E8378" font-size="12">typical desktop range</text>
+  <rect x="260" y="311" width="650" height="34" rx="12" fill="#231D19"/>
+  <rect x="260" y="311" width="385" height="34" rx="12" fill="#2FB8A6"/>
+  <text x="659" y="334" fill="#F6F0E9" font-size="19" font-weight="700">0.8 s</text>
+
+  <!-- Chrome -->
+  <text x="72" y="416" fill="#E9E2DA" font-size="18" font-weight="600">Google Chrome</text>
+  <text x="72" y="436" fill="#8E8378" font-size="12">typical desktop range</text>
+  <rect x="260" y="398" width="650" height="34" rx="12" fill="#231D19"/>
+  <rect x="260" y="398" width="433" height="34" rx="12" fill="#4C8DF6"/>
+  <text x="707" y="421" fill="#F6F0E9" font-size="19" font-weight="700">0.9 s</text>
+
+  <!-- Firefox -->
+  <text x="72" y="503" fill="#E9E2DA" font-size="18" font-weight="600">Firefox</text>
+  <text x="72" y="523" fill="#8E8378" font-size="12">typical desktop range</text>
+  <rect x="260" y="485" width="650" height="34" rx="12" fill="#231D19"/>
+  <rect x="260" y="485" width="530" height="34" rx="12" fill="#FF8A3D"/>
+  <text x="804" y="508" fill="#F6F0E9" font-size="19" font-weight="700">1.1 s</text>
+
+  <line x1="72" y1="574" x2="1128" y2="574" stroke="#2D2621"/>
+  <text x="72" y="600" fill="#8E8378" font-size="12.5">Rusta measured on Windows 11 (warm file cache, 100 restored tabs, empty native Start page). Competitor bars are typical desktop ranges from public startup tests;</text>
+  <text x="72" y="617" fill="#8E8378" font-size="12.5">first-page time adds WebView2 initialisation and site-dependent network time.</text>
+</svg>

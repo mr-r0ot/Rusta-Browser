@@ -1,0 +1,82 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#15110E"/>
+      <stop offset="1" stop-color="#0E0B09"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880 150) rotate(140) scale(500 330)">
+      <stop stop-color="#E07A56" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#E07A56" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg4)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#glow4)"/>
+  <rect x="1" y="1" width="1198" height="628" rx="27" stroke="#3A3028" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <text x="72" y="64" fill="#E07A56" font-size="15" font-weight="700" letter-spacing="3">RUSTA BROWSER · DOWNLOAD ENGINE</text>
+  <text x="72" y="114" fill="#F6F0E9" font-size="40" font-weight="700" letter-spacing="-0.8">Weak network? It keeps going.</text>
+  <text x="72" y="145" fill="#A99E92" font-size="16.5">HTTP Range resume, automatic retries with backoff, and real on-disk progress.</text>
+
+  <!-- Legend -->
+  <g font-size="13" font-weight="600">
+    <rect x="760" y="60" width="18" height="6" rx="3" fill="#E07A56"/><text x="786" y="68" fill="#D8CEC4">Rusta download manager</text>
+    <rect x="980" y="60" width="18" height="6" rx="3" fill="#51473F"/><text x="1006" y="68" fill="#A99E92">Ordinary download</text>
+  </g>
+
+  <!-- Plot area x 110..1030, y 206..508: downloaded % 0..100, time 0..100 -->
+  <g stroke="#2A231E" stroke-width="1">
+    <line x1="110" y1="206" x2="1030" y2="206"/>
+    <line x1="110" y1="281" x2="1030" y2="281"/>
+    <line x1="110" y1="357" x2="1030" y2="357"/>
+    <line x1="110" y1="432" x2="1030" y2="432"/>
+    <line x1="110" y1="508" x2="1030" y2="508"/>
+  </g>
+  <g fill="#7E746A" font-size="12.5" text-anchor="end">
+    <text x="96" y="210">100%</text>
+    <text x="96" y="285">75%</text>
+    <text x="96" y="361">50%</text>
+    <text x="96" y="436">25%</text>
+    <text x="96" y="512">0%</text>
+  </g>
+  <text x="570" y="562" fill="#8E8378" font-size="13" text-anchor="middle">Time →</text>
+
+  <!-- Network drop marker at 35% time -->
+  <rect x="432" y="206" width="86" height="302" fill="#E07A56" opacity="0.065"/>
+  <line x1="432" y1="196" x2="432" y2="520" stroke="#E07A56" stroke-opacity="0.55" stroke-dasharray="4 6"/>
+  <line x1="518" y1="196" x2="518" y2="520" stroke="#E07A56" stroke-opacity="0.35" stroke-dasharray="4 6"/>
+  <text x="475" y="184" fill="#E07A56" font-size="12.5" font-weight="700" text-anchor="middle">Wi‑Fi drops</text>
+
+  <!-- Ordinary download: rises to 36% downloaded then flat -->
+  <polyline points="110,508 190,478 280,448 370,417 432,399 518,399 1030,399" fill="none" stroke="#51473F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+  <circle cx="432" cy="399" r="5.5" fill="#51473F" stroke="#15110E" stroke-width="3"/>
+  <text x="670" y="389" fill="#8E8378" font-size="14" font-weight="600">Stalled at ~36% — lost or restarted</text>
+
+  <!-- Rusta: rises to 36%, flat during outage, resumes, climbs to 100% -->
+  <polyline points="110,508 190,478 280,448 370,417 432,399 470,399 518,399 600,357 690,303 780,254 860,224 1030,206" fill="none" stroke="#F29972" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.20"/>
+  <polyline points="110,508 190,478 280,448 370,417 432,399 470,399 518,399 600,357 690,303 780,254 860,224 1030,206" fill="none" stroke="#E07A56" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="432" cy="399" r="7" fill="#F29972" stroke="#15110E" stroke-width="3"/>
+  <circle cx="518" cy="399" r="7" fill="#F29972" stroke="#15110E" stroke-width="3"/>
+  <circle cx="1030" cy="206" r="8" fill="#F29972" stroke="#15110E" stroke-width="3"/>
+
+  <g>
+    <rect x="542" y="420" width="238" height="58" rx="16" fill="#241B16" stroke="#5C4437"/>
+    <text x="562" y="445" fill="#F6C0A6" font-size="13.5" font-weight="700">Auto-retry in progress…</text>
+    <text x="562" y="464" fill="#B9AA9E" font-size="12">Resumes from the last saved byte</text>
+    <line x1="542" y1="440" x2="476" y2="404" stroke="#8A5B45" stroke-width="1.5"/>
+  </g>
+  <g>
+    <rect x="868" y="232" width="162" height="34" rx="12" fill="#2A1D16" stroke="#6A4634"/>
+    <text x="880" y="254" fill="#F6C0A6" font-size="13.5" font-weight="800">100% · complete</text>
+  </g>
+  <line x1="1012" y1="266" x2="1024" y2="218" stroke="#B9785A" stroke-width="1.5"/>
+
+  <!-- Feature ticks -->
+  <g font-size="13" fill="#D8CEC4" font-weight="600">
+    <circle cx="118" cy="590" r="4" fill="#E07A56"/><text x="132" y="595">Exponential backoff</text>
+    <circle cx="332" cy="590" r="4" fill="#E07A56"/><text x="346" y="595">Resume after crash or reboot</text>
+    <circle cx="602" cy="590" r="4" fill="#E07A56"/><text x="616" y="595">Pause / resume / cancel</text>
+    <circle cx="838" cy="590" r="4" fill="#E07A56"/><text x="852" y="595">Keeps downloading in the tray</text>
+  </g>
+  <line x1="72" y1="572" x2="1128" y2="572" stroke="#2D2621"/>
+  <text x="72" y="616" fill="#8E8378" font-size="11.5">Behavioural illustration, not a timed benchmark. Rusta persists partial bytes to disk while downloading, retries indefinitely with backoff, and resumes automatically on the next launch.</text>
+</svg>

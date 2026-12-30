@@ -1,0 +1,198 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    name: Build Windows release
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust (GNU target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+
+      - name: Install MinGW toolchain
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+
+      - name: Run Rust tests
+        shell: pwsh
+        run: ./scripts/test-windows.ps1 -Target x86_64-pc-windows-gnu
+
+      - name: Stamp Windows version resource
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $nums = @()
+          foreach ($part in $version.Split('.')) {
+            if ($part -match '^\d+$') { $nums += [int]$part } else { $nums += 0 }
+          }
+          while ($nums.Count -lt 4) { $nums += 0 }
+          $comma = ($nums[0..3] -join ',')
+          $rc = Get-Content assets/rusta.rc -Raw
+          $rc = [regex]::Replace($rc, 'FILEVERSION \d+(,\d+){3}', "FILEVERSION $comma")
+          $rc = [regex]::Replace($rc, 'PRODUCTVERSION \d+(,\d+){3}', "PRODUCTVERSION $comma")
+          $rc = [regex]::Replace($rc, 'VALUE "FileVersion", "[^"]*"', ('VALUE "FileVersion", "' + $version + '.0"'))
+          $rc = [regex]::Replace($rc, 'VALUE "ProductVersion", "[^"]*"', ('VALUE "ProductVersion", "' + $version + '.0"'))
+          Set-Content -Path assets/rusta.rc -Value $rc -NoNewline -Encoding utf8
+
+      - name: Build Windows exe
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
+          ./scripts/build-windows.ps1 -Target x86_64-pc-windows-gnu -OutDir "$env:RUNNER_TEMP\rusta-windows"
+
+      - name: Upload Windows release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rusta-windows-release
+          path: ${{ runner.temp }}/rusta-windows/RustaBrowser.exe
+          if-no-files-found: error
+
+  android:
+    name: Build Android release
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android packages
+        shell: pwsh
+        run: |
+          $yes = (1..50 | ForEach-Object { "y" }) -join "`n"
+          $yes | & sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Validate release signing secrets
+        shell: pwsh
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          foreach ($pair in @(
+            @("ANDROID_KEYSTORE_BASE64", $env:KEYSTORE_B64),
+            @("ANDROID_KEYSTORE_PASSWORD", $env:KEYSTORE_PASS),
+            @("ANDROID_KEY_PASSWORD", $env:KEY_PASS),
+            @("ANDROID_KEY_ALIAS", $env:KEY_ALIAS)
+          )) {
+            if ([string]::IsNullOrWhiteSpace($pair[1])) {
+              throw "Missing GitHub Actions secret: $($pair[0]). Configure it before tagging a release."
+            }
+          }
+
+      - name: Build signed APK
+        shell: pwsh
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          [IO.File]::WriteAllBytes((Join-Path $PWD "android/rusta-release.jks"), [Convert]::FromBase64String($env:KEYSTORE_B64))
+          $env:RUSTA_KS_PASS = $env:KEYSTORE_PASS
+          $env:RUSTA_KEY_PASS = $env:KEY_PASS
+          $env:RUSTA_VERSION_NAME = $env:GITHUB_REF_NAME.TrimStart('v')
+          $parts = @($env:RUSTA_VERSION_NAME.Split('.') | ForEach-Object { if ($_ -match '^\d+$') { [int]$_ } else { 0 } })
+          while ($parts.Count -lt 3) { $parts += 0 }
+          $env:RUSTA_VERSION_CODE = [string]($parts[0] * 10000 + $parts[1] * 100 + $parts[2])
+          $sdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
+          ./scripts/build-android.ps1 `
+            -Sdk $sdk `
+            -Jdk $env:JAVA_HOME `
+            -Keystore android/rusta-release.jks `
+            -KsAlias $env:KEY_ALIAS `
+            -OutDir "$env:RUNNER_TEMP\rusta-android"
+
+      - name: Verify APK signature
+        shell: pwsh
+        run: |
+          $sdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
+          & "$sdk\build-tools\35.0.0\apksigner.bat" verify --verbose `
+            "$env:RUNNER_TEMP\rusta-android\RustaBrowser-android-universal.apk"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload Android release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rusta-android-release
+          path: ${{ runner.temp }}/rusta-android/RustaBrowser-android-universal.apk
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub release
+    needs: [windows, android]
+    runs-on: windows-latest
+    steps:
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rusta-windows-release
+          path: release-assets
+
+      - name: Download Android artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rusta-android-release
+          path: release-assets
+
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $lines = foreach ($file in Get-ChildItem release-assets -File | Sort-Object Name) {
+            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($file.Name)"
+          }
+          Set-Content -Path release-assets/SHA256SUMS.txt -Value $lines -Encoding ascii
+
+      - name: Create release and upload assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $version = $tag.TrimStart('v')
+          $args = @("release", "create", $tag, "--title", "Rusta Browser $version", "--verify-tag", "--generate-notes")
+          if ($version.Contains('-')) { $args += "--prerelease" }
+          $args += @(
+            "release-assets/RustaBrowser.exe",
+            "release-assets/RustaBrowser-android-universal.apk",
+            "release-assets/SHA256SUMS.txt"
+          )
+          & gh @args
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

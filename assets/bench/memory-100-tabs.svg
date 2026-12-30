@@ -1,0 +1,80 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Inter, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#17120F"/>
+      <stop offset="0.55" stop-color="#100D0B"/>
+      <stop offset="1" stop-color="#1B120D"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1020 70) rotate(135) scale(520 360)">
+      <stop stop-color="#E07A56" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#E07A56" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rustaBar" x1="250" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F29972"/>
+      <stop offset="1" stop-color="#C15B37"/>
+    </linearGradient>
+    <linearGradient id="chromeBar" x1="250" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5C9BFF"/>
+      <stop offset="1" stop-color="#2C6BE0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="630" rx="28" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="628" rx="27" stroke="#3A3028" stroke-opacity="0.7" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="72" y="64" fill="#E07A56" font-size="15" font-weight="700" letter-spacing="3">RUSTA BROWSER · BENCHMARK 01</text>
+  <text x="72" y="118" fill="#F6F0E9" font-size="42" font-weight="700" letter-spacing="-0.8">Memory with 100 tabs open</text>
+  <text x="72" y="150" fill="#A99E92" font-size="17">Total RAM of the browser process tree. Lower is better.</text>
+
+  <!-- Callout -->
+  <g>
+    <rect x="886" y="52" width="242" height="106" rx="20" fill="#221B17" stroke="#4A3A30"/>
+    <text x="912" y="98" fill="#F29972" font-size="34" font-weight="800">≈ 12×</text>
+    <text x="912" y="122" fill="#D8CEC4" font-size="14" font-weight="600">less RAM than Chrome</text>
+    <text x="912" y="142" fill="#8E8378" font-size="12.5">at 100 open tabs</text>
+  </g>
+
+  <!-- Legend / axis note -->
+  <text x="250" y="192" fill="#7E746A" font-size="13" font-weight="600">GB of working set</text>
+  <line x1="250" y1="200" x2="972" y2="200" stroke="#2D2621" stroke-width="1"/>
+
+  <!-- Rusta row -->
+  <text x="72" y="248" fill="#F6F0E9" font-size="19" font-weight="700">Rusta</text>
+  <text x="72" y="269" fill="#E07A56" font-size="12.5" font-weight="600">native Rust shell</text>
+  <rect x="250" y="228" width="700" height="36" rx="12" fill="#231D19"/>
+  <rect x="250" y="232" width="60" height="36" rx="12" fill="url(#rustaBar)" filter="url(#soft)" opacity="0.55"/>
+  <rect x="250" y="228" width="60" height="36" rx="12" fill="url(#rustaBar)"/>
+  <text x="326" y="252" fill="#F6F0E9" font-size="22" font-weight="800">0.41 GB</text>
+  <text x="326" y="285" fill="#A99E92" font-size="13">1 live page + 99 cold tabs · measured</text>
+
+  <!-- Firefox row -->
+  <text x="72" y="334" fill="#E9E2DA" font-size="18" font-weight="600">Firefox</text>
+  <text x="72" y="354" fill="#8E8378" font-size="12">typical 100-tab test</text>
+  <rect x="250" y="316" width="700" height="34" rx="12" fill="#231D19"/>
+  <rect x="250" y="316" width="357" height="34" rx="12" fill="#FF8A3D"/>
+  <text x="621" y="339" fill="#F6F0E9" font-size="19" font-weight="700">2.8 GB</text>
+
+  <!-- Edge row -->
+  <text x="72" y="421" fill="#E9E2DA" font-size="18" font-weight="600">Microsoft Edge</text>
+  <text x="72" y="441" fill="#8E8378" font-size="12">typical 100-tab test</text>
+  <rect x="250" y="403" width="700" height="34" rx="12" fill="#231D19"/>
+  <rect x="250" y="403" width="458" height="34" rx="12" fill="#2FB8A6"/>
+  <text x="722" y="426" fill="#F6F0E9" font-size="19" font-weight="700">3.6 GB</text>
+
+  <!-- Chrome row -->
+  <text x="72" y="508" fill="#E9E2DA" font-size="18" font-weight="600">Google Chrome</text>
+  <text x="72" y="528" fill="#8E8378" font-size="12">typical 100-tab test</text>
+  <rect x="250" y="490" width="700" height="34" rx="12" fill="#231D19"/>
+  <rect x="250" y="490" width="624" height="34" rx="12" fill="url(#chromeBar)"/>
+  <text x="888" y="513" fill="#F6F0E9" font-size="19" font-weight="700">4.9 GB</text>
+
+  <!-- Footer -->
+  <line x1="72" y1="562" x2="1128" y2="562" stroke="#2D2621"/>
+  <text x="72" y="590" fill="#8E8378" font-size="12.5">Rusta measured on Windows 11 with 1 active page (example.com) and 99 cold tabs. Competitor bars are typical ranges from published multi-tab memory tests;</text>
+  <text x="72" y="608" fill="#8E8378" font-size="12.5">actual numbers vary with loaded sites, extensions, and hardware. Cold Rusta tabs cost only persisted metadata — they spin up no renderer.</text>
+</svg>

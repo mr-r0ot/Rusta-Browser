@@ -1,0 +1,122 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows build and tests
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust (GNU target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu
+
+      - name: Install MinGW toolchain
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+
+      - name: Run Rust tests
+        shell: pwsh
+        run: ./scripts/test-windows.ps1 -Target x86_64-pc-windows-gnu
+
+      - name: Build Windows exe
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\msys64\mingw64\bin;$env:PATH"
+          ./scripts/build-windows.ps1 -Target x86_64-pc-windows-gnu -OutDir "$env:RUNNER_TEMP\rusta-windows"
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rusta-windows-ci
+          path: ${{ runner.temp }}/rusta-windows/RustaBrowser.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  android:
+    name: Android universal APK
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android packages
+        shell: pwsh
+        run: |
+          $yes = (1..50 | ForEach-Object { "y" }) -join "`n"
+          $yes | & sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Create disposable CI signing key
+        shell: pwsh
+        run: |
+          $pw = "ci-$($env:GITHUB_RUN_ID)-$([guid]::NewGuid().ToString('N'))"
+          keytool -genkeypair -keystore ci-release.jks -storetype PKCS12 -alias ci `
+            -storepass $pw -keypass $pw -dname "CN=Rusta CI" -keyalg RSA -keysize 2048 -validity 3650
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Content -Path $env:GITHUB_ENV -Value "RUSTA_KS_PASS=$pw"
+          Add-Content -Path $env:GITHUB_ENV -Value "RUSTA_KEY_PASS=$pw"
+          Add-Content -Path $env:GITHUB_ENV -Value "RUSTA_VERSION_CODE=$env:GITHUB_RUN_NUMBER"
+          Add-Content -Path $env:GITHUB_ENV -Value "RUSTA_VERSION_NAME=0.0.0-ci.$env:GITHUB_RUN_NUMBER"
+
+      - name: Build APK
+        shell: pwsh
+        run: |
+          $sdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
+          ./scripts/build-android.ps1 `
+            -Sdk $sdk `
+            -Jdk $env:JAVA_HOME `
+            -Keystore ci-release.jks `
+            -KsAlias ci `
+            -OutDir "$env:RUNNER_TEMP\rusta-android"
+
+      - name: Verify APK signature
+        shell: pwsh
+        run: |
+          $sdk = if ($env:ANDROID_SDK_ROOT) { $env:ANDROID_SDK_ROOT } else { $env:ANDROID_HOME }
+          & "$sdk\build-tools\35.0.0\apksigner.bat" verify --verbose `
+            "$env:RUNNER_TEMP\rusta-android\RustaBrowser-android-universal.apk"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rusta-android-ci
+          path: ${{ runner.temp }}/rusta-android/RustaBrowser-android-universal.apk
+          if-no-files-found: error
+          retention-days: 7

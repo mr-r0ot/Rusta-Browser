@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/mr-r0ot/Rusta-Browser/security/advisories/new
+    about: Do not open a public issue for security problems. Use the private advisory flow.
+  - name: Download the latest release
+    url: https://github.com/mr-r0ot/Rusta-Browser/releases/latest
+    about: Official Windows and Android builds are attached to GitHub Releases.
+  - name: Contributing guide
+    url: https://github.com/mr-r0ot/Rusta-Browser/blob/main/CONTRIBUTING.md
+    about: Build, test, pull request, and release instructions.

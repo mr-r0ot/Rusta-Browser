@@ -1,0 +1,22 @@
+/target/
+/Builds/
+*.log
+*.tmp
+*.bak
+
+/.idea/
+/.vscode/
+.DS_Store
+
+/android/build/
+/android/keystore.properties
+/android/rusta-release.jks
+/ci-release.jks
+
+# Local Windows GNU resource tools (CI uses MSYS2; release builds do not need these).
+/tools/bin/
+
+# Large archives / duplicate Xray downloads; the embedded runtime files stay tracked.
+/tools/vpn/*.zip
+/tools/vpn/xray.exe
+/tools/vpn/xray/
