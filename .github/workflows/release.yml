@@ -160,13 +160,13 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Download Windows artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: rusta-windows-release
           path: release-assets
 
       - name: Download Android artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: rusta-android-release
           path: release-assets
