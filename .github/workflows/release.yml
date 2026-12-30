@@ -187,7 +187,7 @@ jobs:
         run: |
           $tag = $env:GITHUB_REF_NAME
           $version = $tag.TrimStart('v')
-          $args = @("release", "create", $tag, "--title", "Rusta Browser $version", "--verify-tag", "--generate-notes")
+          $args = @("release", "create", $tag, "--repo", $env:GITHUB_REPOSITORY, "--title", "Rusta Browser $version", "--verify-tag", "--generate-notes")
           if ($version.Contains('-')) { $args += "--prerelease" }
           $args += @(
             "release-assets/RustaBrowser.exe",
@@ -196,4 +196,5 @@ jobs:
           )
           & gh @args
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 
