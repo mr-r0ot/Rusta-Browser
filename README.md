@@ -166,7 +166,7 @@ Android is no longer “not part of this build”: releases are built by GitHub 
     <img alt="Download Rusta Browser for Android" src="https://img.shields.io/badge/Download-Android%20APK%20v0.2.1-db6b43?style=for-the-badge&logo=android&logoColor=white">
   </a>
 </p>
-<p align="center"><sub>Android 8.0+ · arm64-v8a + x86_64 · 73.3 MB · <a href="https://github.com/mr-r0ot/Rusta-Browser/releases/latest/download/RustaBrowser-android-universal.apk">direct APK from the latest release</a> · verify <code>SHA256SUMS.txt</code> on the release page</sub></p>
+<p align="center"><sub>Android 8.0+ · arm64-v8a + x86_64 · 73.3 MB · <a href="https://github.com/mr-r0ot/Rusta-Browser/releases/latest/download/RustaBrowser-android-universal.apk">direct APK from the latest release</a> · verify <a href="https://github.com/mr-r0ot/Rusta-Browser/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a></sub></p>
 
 Download the APK from the latest GitHub release, allow installation from this source, and open it. The APK is signed with Rusta’s release key, so Android may show the normal “unknown developer” warning. Every release is built on GitHub Actions from the source in this repository.
 

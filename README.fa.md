@@ -166,7 +166,7 @@ powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1
     <img alt="دانلود راستا برای اندروید" src="https://img.shields.io/badge/Download-Android%20APK%20v0.2.1-db6b43?style=for-the-badge&logo=android&logoColor=white">
   </a>
 </p>
-<p align="center"><sub>اندروید ۸.۰+ · arm64-v8a + x86_64 · ۷۳.۳ مگابایت · <a href="https://github.com/mr-r0ot/Rusta-Browser/releases/latest/download/RustaBrowser-android-universal.apk">دانلود مستقیم از آخرین Release</a> · فایل <code>SHA256SUMS.txt</code> را در صفحهٔ انتشار بررسی کنید</sub></p>
+<p align="center"><sub>اندروید ۸.۰+ · arm64-v8a + x86_64 · ۷۳.۳ مگابایت · <a href="https://github.com/mr-r0ot/Rusta-Browser/releases/latest/download/RustaBrowser-android-universal.apk">دانلود مستقیم از آخرین Release</a> · <a href="https://github.com/mr-r0ot/Rusta-Browser/releases/latest/download/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> را بررسی کنید</sub></p>
 
 APK را از آخرین GitHub Release دانلود کنید، اجازهٔ نصب از این منبع را بدهید و بازش کنید. APK با کلید ریلیز راستا امضا شده؛ بنابراین اندروید ممکن است هشدار عادی «سازندهٔ ناشناس» را نشان دهد. هر انتشار مستقیماً روی GitHub Actions از همین سورس ساخته می‌شود.
 
