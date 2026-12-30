@@ -61,7 +61,7 @@ jobs:
           ./scripts/build-windows.ps1 -Target x86_64-pc-windows-gnu -OutDir "$env:RUNNER_TEMP\rusta-windows"
 
       - name: Upload Windows release artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rusta-windows-release
           path: ${{ runner.temp }}/rusta-windows/RustaBrowser.exe
@@ -148,7 +148,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload Android release artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rusta-android-release
           path: ${{ runner.temp }}/rusta-android/RustaBrowser-android-universal.apk
