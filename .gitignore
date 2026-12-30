@@ -10,7 +10,7 @@
 
 /android/build/
 /android/keystore.properties
-/android/rusta-release.jks
+/android/rusta-release*.jks
 /ci-release.jks
 
 # Local Windows GNU resource tools (CI uses MSYS2; release builds do not need these).

@@ -1,4 +1,4 @@
-name: Build and test
+﻿name: Build and test
 
 on:
   push:
@@ -72,7 +72,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install Android packages
         shell: pwsh
@@ -120,3 +120,4 @@ jobs:
           path: ${{ runner.temp }}/rusta-android/RustaBrowser-android-universal.apk
           if-no-files-found: error
           retention-days: 7
+
